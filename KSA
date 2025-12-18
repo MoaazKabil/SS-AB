@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhancing Circular Economy in Saudi Arabia’s Building and Construction Sector Through Source Segregation of Construction and Demolition Waste</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            font-size: 1.4em;
+            line-height: 1.4;
+        }
+        .filters {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        label {
+            font-weight: 600;
+            font-size: 0.85em;
+            color: #555;
+        }
+        select {
+            padding: 8px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 0.9em;
+            min-width: 180px;
+        }
+        button {
+            padding: 8px 16px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        button:hover { background: #2980b9; }
+        .reset-btn { background: #e74c3c; }
+        .reset-btn:hover { background: #c0392b; }
+        
+        .tree {
+            margin-top: 20px;
+        }
+        .theme {
+            margin-bottom: 25px;
+            border-left: 4px solid #9b59b6;
+            padding-left: 15px;
+        }
+        .theme-header {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: #2c3e50;
+            cursor: pointer;
+            padding: 12px;
+            background: #e8f4f8;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .badge {
+            font-size: 0.7em;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .badge-sus { background: #27ae60; color: white; }
+        .badge-tpb { background: #e67e22; color: white; }
+        .badge-both { background: #8e44ad; color: white; }
+        
+        .cluster {
+            margin-left: 20px;
+            margin-top: 10px;
+            border-left: 3px solid #3498db;
+            padding-left: 15px;
+        }
+        .cluster-header {
+            font-weight: 600;
+            color: #2980b9;
+            cursor: pointer;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95em;
+        }
+        .cluster-meta {
+            font-size: 0.8em;
+            color: #7f8c8d;
+        }
+        
+        .subtheme {
+            margin-left: 20px;
+            margin-top: 8px;
+            padding: 8px;
+            background: #fff;
+            border-left: 2px solid #f39c12;
+            padding-left: 12px;
+        }
+        .subtheme-header {
+            font-weight: 600;
+            color: #d35400;
+            font-size: 0.9em;
+        }
+        
+        .code {
+            margin-left: 20px;
+            margin-top: 6px;
+            padding: 8px;
+            background: #fff3cd;
+            border-left: 2px solid #ffc107;
+            padding-left: 10px;
+            border-radius: 4px;
+        }
+        .code-header {
+            font-weight: 600;
+            color: #856404;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px;
+        }
+        .quotation-count {
+            font-size: 0.75em;
+            background: #ffc107;
+            color: #856404;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .quotations {
+            margin-left: 20px;
+            margin-top: 8px;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+            background: #fafafa;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .quotation {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-left: 3px solid #17a2b8;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .quotation-meta {
+            font-size: 0.8em;
+            color: #6c757d;
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .quotation-text {
+            color: #495057;
+            line-height: 1.5;
+        }
+        
+        .hidden { display: none !important; }
+        .collapsed > *:not(.theme-header):not(.cluster-header):not(.code-header) { display: none; }
+        .expand-icon { transition: transform 0.3s; display: inline-block; margin-right: 8px; }
+        .expanded .expand-icon { transform: rotate(90deg); }
+        
+        .filter-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+        .filter-info strong { color: #0c5460; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="container">
+        <h1>Enhancing Circular Economy in Saudi Arabia’s Building and Construction Sector Through Source Segregation of Construction and Demolition Waste</h1>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="theoryFilter">Theory Framework</label>
+                <select id="theoryFilter">
+                    <option value="">All Theories</option>
+                    <option value="sustainability">Sustainability Theory</option>
+                    <option value="tpb">Theory of Planned Behavior (TPB)</option>
+                    <option value="both">Both Theories</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="sustainabilityFilter">Sustainability Pillar</label>
+                <select id="sustainabilityFilter">
+                    <option value="">All Pillars</option>
+                    <option value="economic">Economic</option>
+                    <option value="environmental">Environmental</option>
+                    <option value="social">Social</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="tpbFilter">TPB Component</label>
+                <select id="tpbFilter">
+                    <option value="">All Components</option>
+                    <option value="attitudes">Attitudes</option>
+                    <option value="subjective-norms">Subjective Norms</option>
+                    <option value="perceived-behavioral-control">Perceived Behavioral Control</option>
+                </select>
+            </div>
+            
+            <button onclick="applyFilters()">Apply Filters</button>
+            <button class="reset-btn" onclick="resetFilters()">Reset All</button>
+        </div>
+        
+        <div id="filterInfo" class="filter-info hidden"></div>
+        
+        <div id="treeView" class="tree">
+            
+            <!-- THEME 1 -->
+            <div class="theme" data-theme="theme1" data-theory="both">
+                <div class="theme-header" onclick="toggleCollapse(this)">
+                    <span class="expand-icon">▶</span>
+                    THEME 1: Source Segregation (SS) Current Practices and Benefits
+                    <span class="badge badge-both">BOTH</span>
+                </div>
+                
+                <!-- Cluster 1.1 -->
+                <div class="cluster" data-cluster="1.1" data-theory="tpb" data-tpb="perceived-behavioral-control">
+                    <div class="cluster-header" onclick="toggleCollapse(this)">
+                        <span class="expand-icon">▶</span>
+                        Cluster 1.1: SS Operational Practices
+                        <span class="cluster-meta">TPB: Perceived Behavioral Control</span>
+                    </div>
+                    
+                    <div class="subtheme">
+                        <div class="subtheme-header">Sub-theme 1.1.1: On-site SS Methods</div>
+                        
+                        <div class="code" data-code="manual-sorting">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Manual waste sorting on-site
+                                <span class="quotation-count">8 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:1</span></div>
+                                    <div class="quotation-text">The main methods involve manually sorting materials such as wood, stone, and metals, which are identified at construction sites.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:1</span></div>
+                                    <div class="quotation-text">Yes, from 2022 until now, all segregation operations have been carried out manually.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:3</span></div>
+                                    <div class="quotation-text">Upon arrival, workers manually segregate the materials, separating plastic from iron and other recyclable materials.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:5</span></div>
+                                    <div class="quotation-text">Yes, manual work is an essential part of the process.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:14</span></div>
+                                    <div class="quotation-text">Today, one of the challenges we face is the reliance on manual segregation processes in some companies.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:2</span></div>
+                                    <div class="quotation-text">Yes, manual sorting is still essential. A specialised team is responsible for separating materials such as wood, metals, and plastics to ensure effective recycling.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:4</span></div>
+                                    <div class="quotation-text">What does happen is that contractors manually sort through the waste on-site, looking for materials that they can sell quickly—mostly iron and other metals.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:9</span></div>
+                                    <div class="quotation-text">Right now, segregation is still done manually by contractors, which is neither scalable nor sustainable.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="classification">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Classification of C&D waste by material type
+                                <span class="quotation-count">7 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:2</span></div>
+                                    <div class="quotation-text">Waste is typically divided into specific categories such as wood, stone, metals, concrete, and plastic, with each type collected separately.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:3</span></div>
+                                    <div class="quotation-text">Upon arrival, workers manually segregate the materials, separating plastic from iron and other recyclable materials.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:4</span></div>
+                                    <div class="quotation-text">the materials are categorised into groups such as plastic, iron, aluminium, and copper.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:2</span></div>
+                                    <div class="quotation-text">The third type of waste comes from the demolition of buildings, which is usually a mixture of cement, wood, iron, and plastic.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:3</span></div>
+                                    <div class="quotation-text">The second type is the waste generated from excavation processes, which is treated in different ways according to industrial needs.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:4</span></div>
+                                    <div class="quotation-text">The first type is known as 'Rady Max', which consists of unused cement left in trucks after construction projects. The driver unloads the truck, and Akam collects and grinds this cement to reuse it in producing building blocks</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_01 MWAN 01.docx <span>| Quote 15:2</span></div>
+                                    <div class="quotation-text">The more advanced companies are sorting materials like concrete, wood, and metals at the source, which makes recycling much easier.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="current-practices">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Current practices of C&D waste segregation
+                                <span class="quotation-count">11 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_03 SIRC Facility 01.docx <span>| Quote 4:3</span></div>
+                                    <div class="quotation-text">in practice, before the waste reaches the landfill, it goes through sites where iron and other reusable materials are extracted, and then the remaining waste is reloaded and sent to the landfill.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:6</span></div>
+                                    <div class="quotation-text">We have a specialised waste segregation facility where the process begins with crushing, breaking down the waste into smaller particles for easier handling. Then comes the screening stage, where materials are categorised by size—some exceeding 30 mm, while others are smaller. After that, non-recyclable materials are removed, followed by manual segregation, where a specialised team separates materials like wood and copper, collecting them in designated areas.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_01 Neom Project 01.doc <span>| Quote 56</span></div>
+                                    <div class="quotation-text">Saudi is on that journey, but it's only at the very start of that journey. And it's going to take a bit of time.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:3</span></div>
+                                    <div class="quotation-text">Currently, we are witnessing a clear shift in Saudi Arabia towards enhancing recycling and implementing regional material segregation processes, aiming to achieve sustainable waste management.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 68</span></div>
+                                    <div class="quotation-text">current segregation operations largely depend on the initiative of companies that voluntarily implement them</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:5</span></div>
+                                    <div class="quotation-text">the percentage of waste currently segregated at the source is only 0.3%, which is an incredibly shocking figure.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_06 Roshen Company 02.docx <span>| Quote 13:1</span></div>
+                                    <div class="quotation-text">Unfortunately, if you are looking for honest answers, the current situation is far from ideal</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:4</span></div>
+                                    <div class="quotation-text">What does happen is that contractors manually sort through the waste on-site, looking for materials that they can sell quickly—mostly iron and other metals.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_02 Academic 02 <span>| Quote 19:1</span></div>
+                                    <div class="quotation-text">I would say the practices are still at an early stage. There's growing attention, especially with the push from Vision 2030 and the national drive towards a circular economy, but the actual implementation on the ground varies widely.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_02 Academic 02 <span>| Quote 19:9</span></div>
+                                    <div class="quotation-text">For instance, in NEOM and some smart city initiatives, contractors are required to use separate bins on-site — labelled and colour-coded for different types of waste like concrete, metals, and timber. Some international contractors also apply segregation from the source as part of their compliance with international sustainability standards</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_02 Academic 02 <span>| Quote 19:8</span></div>
+                                    <div class="quotation-text">Another recent push comes from SIRC, the Saudi Investment Recycling Company, which is trying to formalise waste flows. They work closely with contractors and are advocating for separation at the source</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="subtheme">
+                        <div class="subtheme-header">Sub-theme 1.1.2: Proven SS Implementation Models</div>
+                        
+                        <div class="code" data-code="documented-success">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Documented success practices in segregation
+                                <span class="quotation-count">16 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:26</span></div>
+                                    <div class="quotation-text">We successfully implemented an initiative in collaboration with a major company in Saudi Arabia. They developed a special waste sorting programme, training workers on proper sorting techniques and highlighting its importance. As a result, the amount of recycled waste increased by 30%, making a significant positive impact on both operations and economic returns.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 7</span></div>
+                                    <div class="quotation-text">However, in November 2024, an automated segregation line with a capacity of 2,000 tonnes was launched, which helps speed up the process but does not eliminate the need for manual segregation</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:10</span></div>
+                                    <div class="quotation-text">we faced several challenges, but the situation has improved significantly, as factories have started using recycled materials in structural concrete. Even in cases where efficiency is lower, a portion of the recycled materials is mixed with new materials to ensure the required balance in quality.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_03 SIRC Facility 01.docx <span>| Quote 4:15</span></div>
+                                    <div class="quotation-text">Yes, we can see that in some projects, such as the recycling project implemented by Dallah Company in collaboration with NEOM</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_05 SIRC Facility 03.docx <span>| Quote 6:4</span></div>
+                                    <div class="quotation-text">For every 10 tonnes and three cycles of recycling, I can reduce it to 1 tonne because I didn't go through the previously mentioned processes. I simply used the waste available in the city and recycled it, which makes the task much easier.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_06 Dammam Facility 01.docx <span>| Quote 79-81</span></div>
+                                    <div class="quotation-text">Absolutely. We have had several successful cases. In one of our recent projects, we implemented automated analysis and computer vision technologies in our sorting process. Before using these technologies, our sorting efficiency was only 60%, meaning a large amount of materials were not being processed correctly. After implementing these technologies, our efficiency increased to over 90%.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_01 Neom Project 01.doc <span>| Quote 108</span></div>
+                                    <div class="quotation-text">so within NEOM, there are certain guidelines that are starting to be prepared around what percentage of recycled materials will be used to build NEOM.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:1</span></div>
+                                    <div class="quotation-text">Repsci is at the forefront of the industry when it comes to implementing waste segregation at the source. They have a mandate to recycle up to 90% of their waste, a goal that can only be achieved through the meticulous application of source segregation processes.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:13</span></div>
+                                    <div class="quotation-text">Global Red Sea has clear plans for source separation, where waste is first collected and then processed using specialised machines.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:4</span></div>
+                                    <div class="quotation-text">Red Sea Global has begun to take practical steps, and from what we've been told, they are in the final stages of completing the necessary procedures to begin operations.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:24</span></div>
+                                    <div class="quotation-text">we've only been in the market for 8 to 10 months. However, we've managed to recycle around 700,000 tonnes, all of which have been directed to the landfills.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_05 Roshen Company 01.docx <span>| Quote 12:1</span></div>
+                                    <div class="quotation-text">we have implemented comprehensive source segregation practices across our development projects. This includes designated bin systems for recyclables, organic waste, and general waste. Additionally, we have integrated smart waste technologies, such as level sensors in bins and digital platforms to enhance segregation efficiency.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_05 Roshen Company 01.docx <span>| Quote 12:45</span></div>
+                                    <div class="quotation-text">One notable initiative is the Zero Waste Concept, introduced in Giga real estate developments, ensuring waste diversion from landfills from the project's design phase to its operational stage.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_06 Roshen Company 02.docx <span>| Quote 13:21</span></div>
+                                    <div class="quotation-text">Yes, some contractors have started pre-segregation waste before sending it to recycling plants, which significantly reduces processing costs. For example, if the cost of transporting a truckload of sorted waste is 25 riyals, the cost for an unsegregated truckload can reach up to 50 riyals. This price difference serves as a strong incentive for companies to adopt waste segregation practices from the source</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:6-8</span></div>
+                                    <div class="quotation-text">we use a structured source segregation system designed to reduce mixed waste and improve recycling efficiency. From the start of a project, a clear waste management plan is established, including designated sorting areas on-site to ensure materials like concrete, metals, and wood are separated immediately during construction or demolition. To ensure this strategy is implemented effectively, we conduct regular workshops to educate workers on the importance of segregation and its environmental and economic benefits. We also provide specific tools, such as labelled waste bins categorised by material type, to make segregation easier. These measures help improve worker commitment and maximise the reuse of recyclable materials. To maintain segregation efficiency throughout the project, we have developed clear protocols that are applied during different project phases. This allows us to adapt to changes without compromising sorting efficiency. Additionally, we enforce a strict monitoring system, including routine inspections by specialised teams who assess performance and provide continuous feedback to workers for ongoing improvements.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:6</span></div>
+                                    <div class="quotation-text">One of our recent initiatives is "Madinati", a digital platform designed to track and manage all types of waste, including C&D waste. We also introduced a certified waste hauler program, requiring contractors to work with licensed waste transporters to ensure proper disposal</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="riyadh-model">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Riyadh as a model for best practice
+                                <span class="quotation-count">10 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:33</span></div>
+                                    <div class="quotation-text">As for the regions, North Riyadh specialises in processing concrete waste, which is not mixed with other materials and is classified according to different sizes.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_03 SIRC Facility 01.docx <span>| Quote 4:20</span></div>
+                                    <div class="quotation-text">So far, its activities are limited to Riyadh and have not expanded to other cities.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:22</span></div>
+                                    <div class="quotation-text">I would just recommend getting in touch with the Akam team or arranging a site visit in Riyadh to get a closer look at the operations we carry out.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_05 SIRC Facility 03.docx <span>| Quote 6:15</span></div>
+                                    <div class="quotation-text">Riyadh, Jeddah, and Dammam are key areas</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:1</span></div>
+                                    <div class="quotation-text">In Riyadh, there are dedicated recycling facilities, such as Akam, which provides a solution for contractors to manage waste disposal.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:2</span></div>
+                                    <div class="quotation-text">This situation differs from Riyadh, where some facilities exist to help manage such waste, albeit still limited.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:1</span></div>
+                                    <div class="quotation-text">For example, in Riyadh, cement companies interested in the circular economy use advanced incinerators to produce energy from waste</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:25</span></div>
+                                    <div class="quotation-text">That's true. I've noticed there is a great deal of interest in this field in Riyadh, with experts having extensive experience and high awareness of the market and its requirements.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:19</span></div>
+                                    <div class="quotation-text">The Riyadh experience is considered a successful model, as it involves coordination between local and international companies to ensure effective recycling processes.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_02 Academic 02 <span>| Quote 19:6</span></div>
+                                    <div class="quotation-text">In addition, municipal regulations in major cities such as Riyadh and Jeddah have begun requiring large-scale projects to submit waste management plans as part of the permitting process. These plans often include provisions for source segregation</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="large-project">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Large project size as segregation motivator
+                                <span class="quotation-count">2 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_02 AKAM Facility 02.docx <span>| Quote 3:10</span></div>
+                                    <div class="quotation-text">When a project reaches a certain size or cost, the contractor becomes obligated to contract with specialised companies like Akam to find sustainable waste management solutions</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_02 Academic 02 <span>| Quote 19:6</span></div>
+                                    <div class="quotation-text">In addition, municipal regulations in major cities such as Riyadh and Jeddah have begun requiring large-scale projects to submit waste management plans as part of the permitting process.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cluster 1.2 -->
+                <div class="cluster" data-cluster="1.2" data-theory="sustainability" data-sustainability="economic">
+                    <div class="cluster-header" onclick="toggleCollapse(this)">
+                        <span class="expand-icon">▶</span>
+                        Cluster 1.2: SS Economic Benefits
+                        <span class="cluster-meta">Sustainability: Economic</span>
+                    </div>
+                    
+                    <div class="subtheme">
+                        <div class="subtheme-header">Sub-theme 1.2.1: SS Economic Returns</div>
+                        
+                        <div class="code" data-code="economic-value">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Economic value of source segregation
+                                <span class="quotation-count">13 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:5</span></div>
+                                    <div class="quotation-text">Waste sorting has a significant economic impact, as it can reduce waste disposal costs and increase financial returns from recycled materials.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_06 Dammam Facility 01.docx <span>| Quote 7:21</span></div>
+                                    <div class="quotation-text">For instance, helping small businesses manage their waste sustainably can contribute to their growth and competitiveness.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:18</span></div>
+                                    <div class="quotation-text">there are undoubtedly significant economic benefits to segregation and recycling processes. As you previously mentioned, the primary goal of recycling is not just waste disposal but also reducing the consumption of raw materials.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 69</span></div>
+                                    <div class="quotation-text">For instance, by reducing reliance on imported building materials through waste recycling, construction project costs could decrease by up to 30%, saving billions of riyals annually</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_05 Roshen Company 01.docx <span>| Quote 12:12</span></div>
+                                    <div class="quotation-text">Source segregation contributes economically by reducing disposal costs, generating revenue, creating job opportunities, and enhancing the circular economy.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_06 Roshen Company 02.docx <span>| Quote 13:8</span></div>
+                                    <div class="quotation-text">For example, the price of raw materials may range between 12 and 15 riyals per tonne, but it will rise to 18 or even 20 riyals as demand for recycled aggregate increases</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:34</span></div>
+                                    <div class="quotation-text">Segregating waste significantly reduces overall costs by minimising the need for final disposal, as well as cutting transportation and processing expenses</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:36</span></div>
+                                    <div class="quotation-text">For example, metals, wood, and concrete can be recycled and repurposed for construction projects, lowering operational costs for businesses and creating new economic opportunities.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:45</span></div>
+                                    <div class="quotation-text">From an economic perspective, adopting segregation and recycling practices in the construction sector can create new job opportunities in waste management, material processing, and recycled product manufacturing.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:42</span></div>
+                                    <div class="quotation-text">It is essential to recognise that relying on recycled materials not only provides environmental benefits but also significant economic advantages, such as lower production costs and reduced energy consumption.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:35-36</span></div>
+                                    <div class="quotation-text">Absolutely! Sorting waste is not just a necessity for disposal—it is also a profitable economic activity that can generate significant financial returns. For example, many of the sorted materials, such as metals, wood, and plastics, can be resold or reused in new manufacturing processes.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:13</span></div>
+                                    <div class="quotation-text">If a proper recycling system were established, it would: • Reduce landfill costs by diverting waste from incineration. • Create jobs in the waste management and recycling industry. • Generate revenue through the sale of recycled materials.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_04 Municipality 02.docx <span>| Quote 18:18</span></div>
+                                    <div class="quotation-text">Preserves national reserves of raw materials and prevents their depletion. Creates an industrial and investment environment—job creation.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="reuse-potential">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Reuse potential of C&D materials
+                                <span class="quotation-count">11 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:3</span></div>
+                                    <div class="quotation-text">High-quality stones can be reused in building new foundations, while concrete can be crushed and turned into aggregate materials for construction and road projects.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:4</span></div>
+                                    <div class="quotation-text">Wood is one of the most common materials in construction, often used in structural supports and frameworks. Proper sorting of wood allows it to be reused in creating new products, such as furniture and interior decorations.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:5</span></div>
+                                    <div class="quotation-text">excavation debris and concrete waste, which are recycled according to specific dimensions to meet the needs of concrete and block factories.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:7</span></div>
+                                    <div class="quotation-text">The Diriyah project does not rely on excavation debris, such as stone, but rather requires concrete remnants to be recycled and used in the production of new concrete materials.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:2</span></div>
+                                    <div class="quotation-text">The third type of waste comes from the demolition of buildings, which is usually a mixture of cement, wood, iron, and plastic.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:3</span></div>
+                                    <div class="quotation-text">The second type is the waste generated from excavation processes, which is treated in different ways according to industrial needs.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:4</span></div>
+                                    <div class="quotation-text">The first type is known as 'Rady Max', which consists of unused cement left in trucks after construction projects. The driver unloads the truck, and Akam collects and grinds this cement to reuse it in producing building blocks</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_05 SIRC Facility 03.docx <span>| Quote 6:11</span></div>
+                                    <div class="quotation-text">Construction waste with a high powder content can be effectively repurposed. It can be requested and used in various applications, such as recycling into building materials or enhancing cement mixtures, thus reducing waste and promoting sustainability</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_06 Dammam Facility 01.docx <span>| Quote 7:2</span></div>
+                                    <div class="quotation-text">For example, concrete is sorted and crushed into small pieces to be reused as aggregate in new construction projects. Bricks are collected and restored if they are in good condition, or crushed if they are damaged. Wood is either turned into new products or used as fuel. All these processes require precision and special attention.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:4</span></div>
+                                    <div class="quotation-text">some entities and factories began to utilise this waste, recycling materials such as iron, soil, and stone</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_06 Roshen Company 02.docx <span>| Quote 13:10</span></div>
+                                    <div class="quotation-text">Similarly, rubber derived from used tyres is utilised in road paving and other projects—a successful model that should be implemented in Saudi Arabia.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="multi-benefits">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Multi-dimensional benefits of segregation
+                                <span class="quotation-count">1 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:12</span></div>
+                                    <div class="quotation-text">key strategy in reducing transportation costs and improving recycling efficiency. Segregation materials at the source helps reduce the need for manual labour and shipping costs</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cluster 1.3 -->
+                <div class="cluster" data-cluster="1.3" data-theory="sustainability" data-sustainability="environmental">
+                    <div class="cluster-header" onclick="toggleCollapse(this)">
+                        <span class="expand-icon">▶</span>
+                        Cluster 1.3: SS Environmental Benefits
+                        <span class="cluster-meta">Sustainability: Environmental</span>
+                    </div>
+                    
+                    <div class="subtheme">
+                        <div class="subtheme-header">Sub-theme 1.3.1: SS Environmental Impact</div>
+                        
+                        <div class="code" data-code="environmental-benefits">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Environmental benefits of segregation
+                                <span class="quotation-count">8 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:6</span></div>
+                                    <div class="quotation-text">Additionally, sorting helps lower carbon emissions associated with waste transportation. Reducing waste-related pollution also contributes to better public health and a cleaner environment.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:18</span></div>
+                                    <div class="quotation-text">The environmental benefits are numerous. For instance, by reusing materials in construction, we reduce the consumption of natural resources. Extracting raw materials consumes energy and leads to significant carbon emissions.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:78</span></div>
+                                    <div class="quotation-text">There are also innovative environmental applications, such as Akam's initiative to manufacture street and park benches from recycled materials that are capable of absorbing carbon, thus contributing to the reduction of environmental emissions.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_05 Roshen Company 01.docx <span>| Quote 12:13</span></div>
+                                    <div class="quotation-text">Key environmental benefits observed from source segregation practices include a significant reduction in landfill dependency, conservation of natural resources, improved air and soil quality, and lower Carbon footprint.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:37</span></div>
+                                    <div class="quotation-text">Waste segregation has a significant environmental impact. It helps reduce carbon emissions by limiting the transportation of waste to landfills or processing plants, which consume large amounts of fossil fuels.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:68</span></div>
+                                    <div class="quotation-text">Additionally, waste segregation helps reduce pressure on landfills, which pose a significant environmental challenge due to the leachate produced from decomposing waste</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:14</span></div>
+                                    <div class="quotation-text">Right now, burning C&D waste is having a serious impact on the environment. It: • Pollutes the air with emissions from incineration. • Wastes valuable resources that could be reused. • Increases carbon emissions, contributing to environmental degradation.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_04 Municipality 02.docx <span>| Quote 18:8</span></div>
+                                    <div class="quotation-text">Improved quality of life through pollution reduction. Humanization of cities. Climate change mitigation. Raw material sustainability.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="segregation-driver">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Segregation as a driver of circular economy
+                                <span class="quotation-count">12 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:23</span></div>
+                                    <div class="quotation-text">Sorting construction and demolition waste is a cornerstone of the circular economy, as it enables materials to be reused rather than discarded.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_02 AKAM Facility 02.docx <span>| Quote 3:5</span></div>
+                                    <div class="quotation-text">segregation is a crucial process that maximises recycling efficiency.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:1</span></div>
+                                    <div class="quotation-text">The circular economy is based on reusing available resources to ensure their sustainability for future generations. Segregation operations are a crucial part of this economy, as the journey begins with efficiently collecting waste. The more efficient the collection and transportation system, the greater its contribution to the circular economy.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:14</span></div>
+                                    <div class="quotation-text">Therefore, segregation is not merely an additional step; rather, it is a fundamental element in building effective recycling processes and reducing unutilised waste.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:4</span></div>
+                                    <div class="quotation-text">why is waste segregation at the source considered the backbone of the circular economy? The reason is that this process determines whether recycling will be feasible later or not.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:30</span></div>
+                                    <div class="quotation-text">The circular economy relies fundamentally on segregation, because without properly segregation waste, it cannot be recycled efficiently.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_05 Roshen Company 01.docx <span>| Quote 12:15</span></div>
+                                    <div class="quotation-text">Source segregation plays a fundamental role in advancing the circular economy in KSA's B&C sector</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_06 Roshen Company 02.docx <span>| Quote 13:19</span></div>
+                                    <div class="quotation-text">I believe segregation is the foundation of the circular economy.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:35</span></div>
+                                    <div class="quotation-text">t also plays a key role in promoting the circular economy, where recyclable materials are reused in production instead of relying on new raw materials.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:44</span></div>
+                                    <div class="quotation-text">The circular economy is a model aimed at minimising waste and maximising resource efficiency, and construction and demolition waste segregation plays a vital role in achieving this concept.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:33</span></div>
+                                    <div class="quotation-text">Waste management, particularly construction and demolition waste, is not just an environmental issue but also an economic and strategic opportunity that can contribute to building a sustainable circular economy.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_04 Municipality 02.docx <span>| Quote 18:11</span></div>
+                                    <div class="quotation-text">Waste sorting is the foundation of the circular economy—rather than discarding everything, we reuse it, reducing pressure on natural resources.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cluster 1.4 -->
+                <div class="cluster" data-cluster="1.4" data-theory="sustainability" data-sustainability="social">
+                    <div class="cluster-header" onclick="toggleCollapse(this)">
+                        <span class="expand-icon">▶</span>
+                        Cluster 1.4: SS Social Benefits
+                        <span class="cluster-meta">Sustainability: Social</span>
+                    </div>
+                    
+                    <div class="subtheme">
+                        <div class="subtheme-header">Sub-theme 1.4.1: SS Social Impact</div>
+                        
+                        <div class="code" data-code="improved-quality">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Improved quality of recycled materials
+                                <span class="quotation-count">2 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:9</span></div>
+                                    <div class="quotation-text">For instance, the demand for concrete remnants in block factories has risen to unprecedented levels, as tests have shown that recycled blocks exhibit high efficiency, even surpassing the quality of original blocks in some cases.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:28</span></div>
+                                    <div class="quotation-text">Tests have shown that recycled blocks have higher fire resistance compared to standard blocks.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- THEME 2 -->
+            <div class="theme" data-theme="theme2" data-theory="both">
+                <div class="theme-header" onclick="toggleCollapse(this)">
+                    <span class="expand-icon">▶</span>
+                    THEME 2: Source Segregation (SS) Barriers
+                    <span class="badge badge-both">BOTH</span>
+                </div>
+                
+                <!-- Cluster 2.1 -->
+                <div class="cluster" data-cluster="2.1" data-theory="sustainability" data-sustainability="economic">
+                    <div class="cluster-header" onclick="toggleCollapse(this)">
+                        <span class="expand-icon">▶</span>
+                        Cluster 2.1: Economic Barriers to SS
+                        <span class="cluster-meta">Sustainability: Economic</span>
+                    </div>
+                    
+                    <div class="subtheme">
+                        <div class="subtheme-header">Sub-theme 2.1.1: SS Cost Burdens</div>
+                        
+                        <div class="code" data-code="high-cost">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                High operational cost of segregation
+                                <span class="quotation-count">21 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:9</span></div>
+                                    <div class="quotation-text">Another major challenge is the cost of advanced sorting equipment, as not all companies can afford these expenses.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:11</span></div>
+                                    <div class="quotation-text">There may also be a need for additional financial resources to cover the costs associated with sorting, which can increase overall project expenses</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_02 AKAM Facility 02.docx <span>| Quote 3:1</span></div>
+                                    <div class="quotation-text">The high cost of land in the Kingdom is one of the factors limiting investment opportunities in waste management</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_03 SIRC Facility 01.docx <span>| Quote 4:1</span></div>
+                                    <div class="quotation-text">There are several challenges, including a lack of infrastructure, the economic costs associated with waste purification, and the need to establish advanced segregation facilities.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:9</span></div>
+                                    <div class="quotation-text">Another challenge lies in transportation costs,</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_05 SIRC Facility 03.docx <span>| Quote 6:3</span></div>
+                                    <div class="quotation-text">When compared to the original product, the transportation cost is lower for the recycled product because the landfills carry out segregation and then recycling.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_05 SIRC Facility 03.docx <span>| Quote 56</span></div>
+                                    <div class="quotation-text">For example, if I were Diriyah Company with a project of 5 km x 5 km and utilized recycling, I could recycle 5 million tonnes of waste. This quantity would yield over 500,000 carbon credits, thus distinguishing my project. However, if someone is building a 400 square metre villa, they cannot undertake the recycling process due to the high costs and would not gain recycling credits</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:7</span></div>
+                                    <div class="quotation-text">The issue arises when specialised machinery is needed or when dealing with large buildings that require such equipment. In this case, the contractor must employ a larger workforce, not only for waste transportation, but also for segregation, which imposes additional costs on the contractor or the entity responsible for demolition.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:21</span></div>
+                                    <div class="quotation-text">Additionally, costs are a critical factor, representing the primary obstacle to improving segregation and recycling processes.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:12</span></div>
+                                    <div class="quotation-text">Additionally, financial support for this sector fluctuates over time, making it an unreliable foundation</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:14</span></div>
+                                    <div class="quotation-text">High costs are the primary obstacle, as they undermine the economic viability of recycling.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:18</span></div>
+                                    <div class="quotation-text">In reality, several steps in the recycling process make it costly and complex, and this represents one of the main challenges and barriers we face.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:26</span></div>
+                                    <div class="quotation-text">the biggest challenge in the waste sector in Saudi Arabia is the segregation process, as it consumes the majority of the costs and time. Even scrap metal traders face the same problem, as they must bear transportation costs, labor wages, and other expenses.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_05 Roshen Company 01.docx <span>| Quote 12:24</span></div>
+                                    <div class="quotation-text">Cost concerns associated with implementing advanced waste management solutions.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_06 Roshen Company 02.docx <span>| Quote 13:5</span></div>
+                                    <div class="quotation-text">Specialised factories could be established to receive construction waste, where materials are segregated on-site by a dedicated team, with a fee of up to 50 riyals per tonne.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:9</span></div>
+                                    <div class="quotation-text">Additionally, there are often insufficient budgets for conducting regular waste analysis, even though such assessments provide valuable data on waste composition and recycling potential.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:22</span></div>
+                                    <div class="quotation-text">However, adopting these technologies requires financial support as well as proper training for staff to ensure they are used effectively.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:16</span></div>
+                                    <div class="quotation-text">At times, the cost of recycling is higher than traditional disposal, making contractors less motivated to choose sustainable solutions.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:8</span></div>
+                                    <div class="quotation-text">One of the major challenges facing the recycling sector is the high cost of processing compared to using new raw materials. This makes many companies hesitant to adopt sustainable practices.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:12</span></div>
+                                    <div class="quotation-text">the overall cost of recycling increases, affecting its economic feasibility</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:7</span></div>
+                                    <div class="quotation-text">Cost concerns – Many companies see waste segregation as an additional operational expense</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_02 AKAM Facility 02.docx <span>| Quote 3:10</span></div>
+                                    <div class="quotation-text">When a project reaches a certain size or cost, the contractor becomes obligated to contract with specialised companies like Akam to find sustainable waste management solutions</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:6</span></div>
+                                    <div class="quotation-text">One of the main challenges is related to the demolition of informal settlements, where limited space makes segregation difficult in the initial stages.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:14</span></div>
+                                    <div class="quotation-text">Transporting waste from construction sites to recycling centres is a major logistical challenge, especially for remote sites that lack the necessary infrastructure for efficient waste transportation.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:5</span></div>
+                                    <div class="quotation-text">Additionally, there are logistical challenges related to transportation costs and ensuring economically viable waste management solutions</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:10</span></div>
+                                    <div class="quotation-text">Another significant challenge is logistics. Transporting waste from production sites to processing facilities presents a major financial burden due to high transportation and fuel costs.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="price-mismatch">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Price mismatch of recycled vs. raw materials
+                                <span class="quotation-count">6 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:25</span></div>
+                                    <div class="quotation-text">One issue I have read about in Saudi Arabia is that the cost of recycled materials is sometimes higher than that of raw materials. For example, if a tonne of recycled block costs 10 riyals while the original raw materials cost only 5 riyals</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:7</span></div>
+                                    <div class="quotation-text">Although recycling bricks aligns with the concept of green production, the high cost makes them uncompetitive in the local market, where new products are cheaper than recycled ones</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_04 SIRC Facility 02.docx <span>| Quote 5:8</span></div>
+                                    <div class="quotation-text">The high prices of recycled products are due to the high costs of the supply chain, including collection, transportation, and processing all of which are costly stages.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:17</span></div>
+                                    <div class="quotation-text">For example, if Gypsie were to purchase bottles made from recycled plastic, the cost would be almost the same as new ones, making them more likely to choose virgin plastic.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:16</span></div>
+                                    <div class="quotation-text">At times, the cost of recycling is higher than traditional disposal, making contractors less motivated to choose sustainable solutions.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:8</span></div>
+                                    <div class="quotation-text">One of the major challenges facing the recycling sector is the high cost of processing compared to using new raw materials. This makes many companies hesitant to adopt sustainable practices.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="logistical-constraints">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Logistical constraints
+                                <span class="quotation-count">5 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:10</span></div>
+                                    <div class="quotation-text">Additionally, there are logistical challenges, such as ensuring proper storage locations for sorted waste. In some cases, limited workspace makes it difficult to implement effective sorting operations.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:6</span></div>
+                                    <div class="quotation-text">One of the main challenges is related to the demolition of informal settlements, where limited space makes segregation difficult in the initial stages.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:14</span></div>
+                                    <div class="quotation-text">Transporting waste from construction sites to recycling centres is a major logistical challenge, especially for remote sites that lack the necessary infrastructure for efficient waste transportation.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:5</span></div>
+                                    <div class="quotation-text">Additionally, there are logistical challenges related to transportation costs and ensuring economically viable waste management solutions</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:10</span></div>
+                                    <div class="quotation-text">Another significant challenge is logistics. Transporting waste from production sites to processing facilities presents a major financial burden due to high transportation and fuel costs.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="subtheme">
+                        <div class="subtheme-header">Sub-theme 2.1.2: SS Market Failures</div>
+                        
+                        <div class="code" data-code="weak-demand">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Weak demand for recycled C&D materials
+                                <span class="quotation-count">2 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_05 SIRC Facility 03.docx <span>| Quote 6:7</span></div>
+                                    <div class="quotation-text">A significant part of the solution lies within the market itself. There needs to be demand from the market</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_05 SIRC Facility 03.docx <span>| Quote 6:12</span></div>
+                                    <div class="quotation-text">construction waste is particularly relevant due to market demand for certain materials</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="market-challenges">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Market challenges for recycled materials
+                                <span class="quotation-count">1 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:8</span></div>
+                                    <div class="quotation-text">Initially, we faced challenges in marketing recycled materials, but the situation has improved, and factories are now increasingly demanding these materials.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="lack-taxation">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Lack of landfill taxation
+                                <span class="quotation-count">2 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_01 Neom Project 01.doc <span>| Quote 8:9</span></div>
+                                    <div class="quotation-text">The one problem we have right now in Saudi is money, because there isn't an economic waste ecosystem within Saudi yet because there is no taxation on waste going to dump sites. So therefore, it's very, very cheap to dispose of waste, which means it's very, very cheap to collect waste and to get rid of it. Whereas in the developed world, taxes have been put on the use of dump sites, which has meant that people have to be forced or are being forced to segregate their waste</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_04 Carbon Company 03.docx <span>| Quote 11:47</span></div>
+                                    <div class="quotation-text">If taxes and fees increase, we'll see a sharp decline in demand for purchasing or building, which could paralyse the real estate sector and trigger a complex economic downturn.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cluster 2.2 -->
+                <div class="cluster" data-cluster="2.2" data-theory="both" data-sustainability="social" data-tpb="attitudes">
+                    <div class="cluster-header" onclick="toggleCollapse(this)">
+                        <span class="expand-icon">▶</span>
+                        Cluster 2.2: Social Barriers to SS
+                        <span class="cluster-meta">Sustainability: Social | TPB: Attitudes</span>
+                    </div>
+                    
+                    <div class="subtheme">
+                        <div class="subtheme-header">Sub-theme 2.2.1: SS Awareness & Perception Gaps</div>
+                        
+                        <div class="code" data-code="lack-awareness">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Lack of awareness
+                                <span class="quotation-count">27 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:7</span></div>
+                                    <div class="quotation-text">One of the biggest obstacles is the lack of awareness and training among workers and supervisors involved in sorting operations.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_01 Academic 01.docx <span>| Quote 1:28</span></div>
+                                    <div class="quotation-text">One of the main issues is the lack of awareness among workers and even project managers.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:6</span></div>
+                                    <div class="quotation-text">the biggest challenge was the lack of public awareness regarding recycling. There was a common belief that recycled materials were of no value, which led to an accumulation of waste on our end.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 88</span></div>
+                                    <div class="quotation-text">Additionally, most of Saudi society lacks knowledge about recycling, making awareness almost non-existent.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_03 SIRC Facility 01.docx <span>| Quote 4:8</span></div>
+                                    <div class="quotation-text">there is still a gap in societal awareness regarding waste management and recycling</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_03 SIRC Facility 01.docx <span>| Quote 4:9</span></div>
+                                    <div class="quotation-text">concepts of recycling and waste management are not adequately taught, leading to a lack of awareness among future generations.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_06 Dammam Facility 01.docx <span>| Quote 7:18</span></div>
+                                    <div class="quotation-text">The public should increase their awareness about the importance of recycling and learn how to properly separate waste at home.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_01 Neom Project 01.doc <span>| Quote 8:6</span></div>
+                                    <div class="quotation-text">For the general public, it's a lot harder. The general public, as you know, behaves badly and lazily at times. So, if there's a way of, if they don't believe in recycling or they're just too lazy to think about recycling, they're not going to source all segregation properly.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_01 Neom Project 01.doc <span>| Quote 80</span></div>
+                                    <div class="quotation-text">One of the biggest issues is people and people's behaviour. And we have a big job on our hands in doing this because it's about education</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_02 Carbon Company 01.docx <span>| Quote 9:11</span></div>
+                                    <div class="quotation-text">Certainly, awareness is the most crucial factor. When individuals and companies understand the economic and environmental benefits of segregation, there will be greater commitment.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:16</span></div>
+                                    <div class="quotation-text">There is no doubt that people have awareness and a desire to do good, but the main issue lies in the lack of awareness regarding waste management, both at the individual and corporate levels</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_03 Carbon Company 02.docx <span>| Quote 10:17</span></div>
+                                    <div class="quotation-text">when dealing with smaller companies, we encounter a significant lack of awareness and poor environmental practices, which can be quite surprising to some.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_05 Roshen Company 01.docx <span>| Quote 12:3</span></div>
+                                    <div class="quotation-text">Limited awareness and training among contractors and workers on proper segregation techniques</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_06 Roshen Company 02.docx <span>| Quote 13:15</span></div>
+                                    <div class="quotation-text">they often refuse or neglect to do so due to a lack of real awareness.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:3</span></div>
+                                    <div class="quotation-text">One of the biggest challenges is cultural awareness. Many workers do not fully understand the positive impact of segregation and recycling.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: WC_07 Waste Collector.docx <span>| Quote 14:7</span></div>
+                                    <div class="quotation-text">There are several challenges in waste segregation, with the biggest one being a lack of awareness among most workers about its importance.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_01 MWAN 01.docx <span>| Quote 15:4</span></div>
+                                    <div class="quotation-text">Behaviour is a major challenge. Many workers and contractors still see segregation as an extra step that slows down their work rather than a necessary practice.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_01 MWAN 01.docx <span>| Quote 15:6</span></div>
+                                    <div class="quotation-text">In many cases, waste management is not seen as a priority—it's often viewed as a secondary concern compared to project deadlines and costs.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_01 MWAN 01.docx <span>| Quote 15:8</span></div>
+                                    <div class="quotation-text">There are quite a few, honestly. The biggest ones? Lack of awareness, inadequate infrastructure to properly support sorting and recycling, and the difficulty in monitoring and enforcing violations effectively.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:4</span></div>
+                                    <div class="quotation-text">There are several key challenges. One of the most significant is the lack of awareness about the importance of recycling. Some companies and contractors do not yet comply with waste sorting at the source, which makes processing more difficult later.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_02 MWAN 02.docx <span>| Quote 16:64</span></div>
+                                    <div class="quotation-text">Moreover, lack of awareness among individuals and businesses about the importance of waste separation at the source increases recycling costs and limits its overall effectiveness.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:6</span></div>
+                                    <div class="quotation-text">Manual sorting is inefficient – Contractors only extract materials they can immediately sell, and the rest is discarded</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_03 Municipality 01.docx <span>| Quote 17:11</span></div>
+                                    <div class="quotation-text">A major issue is the lack of awareness among both contractors and the general public. Many assume that once waste is collected, it is being managed sustainably, but the reality is that it is simply burned.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_04 Municipality 02.docx <span>| Quote 18:6</span></div>
+                                    <div class="quotation-text">The concept of recycling is largely absent in our communities.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: GO_04 Municipality 02.docx <span>| Quote 18:10</span></div>
+                                    <div class="quotation-text">Community involvement is weak—most people only care when fines or direct benefits are involved.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_02 Academic 02 <span>| Quote 19:3</span></div>
+                                    <div class="quotation-text">But honestly, there are still many barriers. The biggest ones are the lack of awareness and training among on-site workers</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: AC_02 Academic 02 <span>| Quote 19:16</span></div>
+                                    <div class="quotation-text">For one, there's a general perception that waste is someone else's responsibility — so you'll find that even among professionals, the idea of sorting waste on-site can be seen as "beneath" their role. That mindset can be a barrier to building a culture where everyone feels responsible for doing their part.</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="code" data-code="public-skepticism">
+                            <div class="code-header" onclick="toggleCollapse(this)">
+                                <span class="expand-icon">▶</span>
+                                Public skepticism toward recycled product quality
+                                <span class="quotation-count">11 quotes</span>
+                            </div>
+                            <div class="quotations">
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:23</span></div>
+                                    <div class="quotation-text">The real challenge lies in quality inspection, particularly in concrete companies, where questions arise about whether materials are of high or medium quality.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_01 AKAM Facility 01.docx <span>| Quote 2:24</span></div>
+                                    <div class="quotation-text">Some customers, upon learning that the blocks are recycled, refuse to use them in their homes simply because they lack a clear understanding of them.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_02 AKAM Facility 02.docx <span>| Quote 3:8</span></div>
+                                    <div class="quotation-text">These concerns affect the level of confidence in the recycled products market, as the public tends to question the reliability of these materials, leading to a slowdown in their widespread adoption.</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_02 AKAM Facility 02.docx <span>| Quote 3:14</span></div>
+                                    <div class="quotation-text">The challenges facing recycling are not limited to segregation and processing but also extend to consumer acceptance of recycled products</div>
+                                </div>
+                                <div class="quotation">
+                                    <div class="quotation-meta">Source: RF_02 AKAM Facility 02.docx <span>| Quote 3:15</span></div>
+                                    <div class="quotation-text">ome consumers are concerned about the
